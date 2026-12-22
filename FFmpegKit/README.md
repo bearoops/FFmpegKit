@@ -5,7 +5,7 @@ FFmpegKit 是一个基于 FFmpeg 9.0.3 C API 的 Swift 桥接库，提供媒体�
 - 源码（5 个文件）：
   - `FFmpegProbe.swift`：媒体探测（`FFmpegProbe`、`FFmpegMediaInfo`、`FFmpegStreamInfo`）
   - `FFmpegTranscoder.swift`：转码门面（`FFmpegTranscoder.run`、日志状态）
-  - `FFmpegPipeline.swift`：内部管线（`Pipeline`、`makePipeline`、`pumpDecoder`、`drainFilter`、`drainEncoder`、C 辅助）
+  - `FFmpegPipeline.swift`：内部管线（`Pipeline`、`makePipeline`、`pumpDecoder`、`processDecodedFrame`、`drainFilter`、`drainEncoder`、C 辅助）
   - `TranscodeTypes.swift`：公开数据类型（`TranscodeOptions`、`TranscodeResult`、`FFmpegCancelToken`）
   - `FFmpegError.swift`：错误类型（`FFmpegError`）
 - 依赖：`Vendor/FFmpeg.xcframework`（自编译精简构建，arm64，iOS 真机 / iOS 模拟器 / macOS）
