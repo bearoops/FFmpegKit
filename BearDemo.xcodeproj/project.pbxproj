@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		658BFAC630DA07610087B786 /* FFmpegKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 658BFABD30DA07600087B786 /* FFmpegKit.framework */; };
+		658BFAD030DA07610087B786 /* FFmpegKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 658BFABD30DA07600087B786 /* FFmpegKit.framework */; };
+		658BFAD130DA07610087B786 /* FFmpegKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 658BFABD30DA07600087B786 /* FFmpegKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		658BFA9C30DA02410087B786 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,12 +27,49 @@
 			remoteGlobalIDString = 658BFA8B30DA02400087B786;
 			remoteInfo = BearDemo;
 		};
+		658BFAC730DA07610087B786 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 658BFA8430DA02400087B786 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 658BFABC30DA07600087B786;
+			remoteInfo = FFmpegKit;
+		};
+		658BFAC930DA07610087B786 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 658BFA8430DA02400087B786 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 658BFA8B30DA02400087B786;
+			remoteInfo = BearDemo;
+		};
+		658BFACE30DA07610087B786 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 658BFA8430DA02400087B786 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 658BFABC30DA07600087B786;
+			remoteInfo = FFmpegKit;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		658BFAD530DA07610087B786 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				658BFAD130DA07610087B786 /* FFmpegKit.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		658BFA8C30DA02400087B786 /* BearDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BearDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		658BFA9B30DA02410087B786 /* BearDemoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BearDemoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		658BFAA530DA02410087B786 /* BearDemoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BearDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		658BFABD30DA07600087B786 /* FFmpegKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = FFmpegKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		658BFAC530DA07610087B786 /* FFmpegKitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FFmpegKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -45,6 +88,16 @@
 			path = BearDemoUITests;
 			sourceTree = "<group>";
 		};
+		658BFABE30DA07600087B786 /* FFmpegKit */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FFmpegKit;
+			sourceTree = "<group>";
+		};
+		658BFACB30DA07610087B786 /* FFmpegKitTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FFmpegKitTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +105,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				658BFAD030DA07610087B786 /* FFmpegKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -69,6 +123,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		658BFABA30DA07600087B786 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		658BFAC230DA07610087B786 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				658BFAC630DA07610087B786 /* FFmpegKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +147,8 @@
 				658BFA8E30DA02400087B786 /* BearDemo */,
 				658BFA9E30DA02410087B786 /* BearDemoTests */,
 				658BFAA830DA02410087B786 /* BearDemoUITests */,
+				658BFABE30DA07600087B786 /* FFmpegKit */,
+				658BFACB30DA07610087B786 /* FFmpegKitTests */,
 				658BFA8D30DA02400087B786 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,11 +159,23 @@
 				658BFA8C30DA02400087B786 /* BearDemo.app */,
 				658BFA9B30DA02410087B786 /* BearDemoTests.xctest */,
 				658BFAA530DA02410087B786 /* BearDemoUITests.xctest */,
+				658BFABD30DA07600087B786 /* FFmpegKit.framework */,
+				658BFAC530DA07610087B786 /* FFmpegKitTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		658BFAB830DA07600087B786 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
 		658BFA8B30DA02400087B786 /* BearDemo */ = {
@@ -102,10 +185,12 @@
 				658BFA8830DA02400087B786 /* Sources */,
 				658BFA8930DA02400087B786 /* Frameworks */,
 				658BFA8A30DA02400087B786 /* Resources */,
+				658BFAD530DA07610087B786 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				658BFACF30DA07610087B786 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				658BFA8E30DA02400087B786 /* BearDemo */,
@@ -163,6 +248,53 @@
 			productReference = 658BFAA530DA02410087B786 /* BearDemoUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		658BFABC30DA07600087B786 /* FFmpegKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 658BFAD230DA07610087B786 /* Build configuration list for PBXNativeTarget "FFmpegKit" */;
+			buildPhases = (
+				658BFAB830DA07600087B786 /* Headers */,
+				658BFAB930DA07600087B786 /* Sources */,
+				658BFABA30DA07600087B786 /* Frameworks */,
+				658BFABB30DA07600087B786 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				658BFABE30DA07600087B786 /* FFmpegKit */,
+			);
+			name = FFmpegKit;
+			packageProductDependencies = (
+			);
+			productName = FFmpegKit;
+			productReference = 658BFABD30DA07600087B786 /* FFmpegKit.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		658BFAC430DA07610087B786 /* FFmpegKitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 658BFAD630DA07610087B786 /* Build configuration list for PBXNativeTarget "FFmpegKitTests" */;
+			buildPhases = (
+				658BFAC130DA07610087B786 /* Sources */,
+				658BFAC230DA07610087B786 /* Frameworks */,
+				658BFAC330DA07610087B786 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				658BFAC830DA07610087B786 /* PBXTargetDependency */,
+				658BFACA30DA07610087B786 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				658BFACB30DA07610087B786 /* FFmpegKitTests */,
+			);
+			name = FFmpegKitTests;
+			packageProductDependencies = (
+			);
+			productName = FFmpegKitTests;
+			productReference = 658BFAC530DA07610087B786 /* FFmpegKitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -181,6 +313,13 @@
 						TestTargetID = 658BFA8B30DA02400087B786;
 					};
 					658BFAA430DA02410087B786 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 658BFA8B30DA02400087B786;
+					};
+					658BFABC30DA07600087B786 = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					658BFAC430DA07610087B786 = {
 						CreatedOnToolsVersion = 26.2;
 						TestTargetID = 658BFA8B30DA02400087B786;
 					};
@@ -203,6 +342,8 @@
 				658BFA8B30DA02400087B786 /* BearDemo */,
 				658BFA9A30DA02410087B786 /* BearDemoTests */,
 				658BFAA430DA02410087B786 /* BearDemoUITests */,
+				658BFABC30DA07600087B786 /* FFmpegKit */,
+				658BFAC430DA07610087B786 /* FFmpegKitTests */,
 			);
 		};
 /* End PBXProject section */
@@ -223,6 +364,20 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		658BFAA330DA02410087B786 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		658BFABB30DA07600087B786 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		658BFAC330DA07610087B786 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,6 +408,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		658BFAB930DA07600087B786 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		658BFAC130DA07610087B786 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -265,6 +434,21 @@
 			isa = PBXTargetDependency;
 			target = 658BFA8B30DA02400087B786 /* BearDemo */;
 			targetProxy = 658BFAA630DA02410087B786 /* PBXContainerItemProxy */;
+		};
+		658BFAC830DA07610087B786 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 658BFABC30DA07600087B786 /* FFmpegKit */;
+			targetProxy = 658BFAC730DA07610087B786 /* PBXContainerItemProxy */;
+		};
+		658BFACA30DA07610087B786 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 658BFA8B30DA02400087B786 /* BearDemo */;
+			targetProxy = 658BFAC930DA07610087B786 /* PBXContainerItemProxy */;
+		};
+		658BFACF30DA07610087B786 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 658BFABC30DA07600087B786 /* FFmpegKit */;
+			targetProxy = 658BFACE30DA07610087B786 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -388,6 +572,9 @@
 		658BFAB030DA02410087B786 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				"FFMPEG_SLICE[sdk=iphoneos*]" = ios-arm64;
+				"FFMPEG_SLICE[sdk=iphonesimulator*]" = ios-arm64-simulator;
+				"FFMPEG_SLICE[sdk=macosx*]" = macos-arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
@@ -399,6 +586,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Vendor/FFmpeg.xcframework/$(FFMPEG_SLICE)/Headers";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
@@ -418,7 +606,7 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -432,6 +620,9 @@
 		658BFAB130DA02410087B786 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				"FFMPEG_SLICE[sdk=iphoneos*]" = ios-arm64;
+				"FFMPEG_SLICE[sdk=iphonesimulator*]" = ios-arm64-simulator;
+				"FFMPEG_SLICE[sdk=macosx*]" = macos-arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
@@ -443,6 +634,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Vendor/FFmpeg.xcframework/$(FFMPEG_SLICE)/Headers";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
@@ -462,7 +654,7 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -488,7 +680,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
@@ -514,7 +706,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
@@ -539,7 +731,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
@@ -564,13 +756,197 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				TEST_TARGET_NAME = BearDemo;
+				XROS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Release;
+		};
+		658BFAD330DA07610087B786 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				"FFMPEG_SLICE[sdk=iphoneos*]" = ios-arm64;
+				"FFMPEG_SLICE[sdk=iphonesimulator*]" = ios-arm64-simulator;
+				"FFMPEG_SLICE[sdk=macosx*]" = macos-arm64;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Vendor/FFmpeg.xcframework/$(FFMPEG_SLICE)/Headers";
+				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Vendor/FFmpeg.xcframework/$(FFMPEG_SLICE)/Headers";
+				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
+				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu17 gnu++20";
+				OTHER_LDFLAGS = (
+					"$(SRCROOT)/Vendor/FFmpeg.xcframework/$(FFMPEG_SLICE)/libffmpeg.a",
+					"-lz",
+					"-lbz2",
+					"-lc++",
+					"-liconv",
+					"-framework AudioToolbox",
+					"-framework AVFoundation",
+					"-framework CoreFoundation",
+					"-framework CoreMedia",
+					"-framework CoreVideo",
+					"-framework VideoToolbox",
+				);
+				ARCHS = arm64;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bear.tools.FFmpegKit;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_INSTALL_MODULE = YES;
+				SWIFT_INSTALL_OBJC_HEADER = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+				XROS_DEPLOYMENT_TARGET = 1.3;
+			};
+			name = Debug;
+		};
+		658BFAD430DA07610087B786 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				"FFMPEG_SLICE[sdk=iphoneos*]" = ios-arm64;
+				"FFMPEG_SLICE[sdk=iphonesimulator*]" = ios-arm64-simulator;
+				"FFMPEG_SLICE[sdk=macosx*]" = macos-arm64;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Vendor/FFmpeg.xcframework/$(FFMPEG_SLICE)/Headers";
+				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Vendor/FFmpeg.xcframework/$(FFMPEG_SLICE)/Headers";
+				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
+				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu17 gnu++20";
+				OTHER_LDFLAGS = (
+					"$(SRCROOT)/Vendor/FFmpeg.xcframework/$(FFMPEG_SLICE)/libffmpeg.a",
+					"-lz",
+					"-lbz2",
+					"-lc++",
+					"-liconv",
+					"-framework AudioToolbox",
+					"-framework AVFoundation",
+					"-framework CoreFoundation",
+					"-framework CoreMedia",
+					"-framework CoreVideo",
+					"-framework VideoToolbox",
+				);
+				ARCHS = arm64;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bear.tools.FFmpegKit;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_INSTALL_MODULE = YES;
+				SWIFT_INSTALL_OBJC_HEADER = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+				XROS_DEPLOYMENT_TARGET = 1.3;
+			};
+			name = Release;
+		};
+		658BFAD730DA07610087B786 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bear.tools.FFmpegKitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BearDemo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BearDemo";
+				XROS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Debug;
+		};
+		658BFAD830DA07610087B786 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bear.tools.FFmpegKitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BearDemo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BearDemo";
 				XROS_DEPLOYMENT_TARGET = 26.2;
 			};
 			name = Release;
@@ -610,6 +986,24 @@
 			buildConfigurations = (
 				658BFAB630DA02410087B786 /* Debug */,
 				658BFAB730DA02410087B786 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		658BFAD230DA07610087B786 /* Build configuration list for PBXNativeTarget "FFmpegKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				658BFAD330DA07610087B786 /* Debug */,
+				658BFAD430DA07610087B786 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		658BFAD630DA07610087B786 /* Build configuration list for PBXNativeTarget "FFmpegKitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				658BFAD730DA07610087B786 /* Debug */,
+				658BFAD830DA07610087B786 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

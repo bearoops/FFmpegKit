@@ -7,8 +7,24 @@
 
 import SwiftUI
 import SwiftData
+import FFmpegKit
 
 struct ContentView: View {
+    var body: some View {
+        TabView {
+            FFmpegExamplesView()
+                .tabItem {
+                    Label("FFmpeg 示例", systemImage: "film.stack")
+                }
+            ItemsView()
+                .tabItem {
+                    Label("SwiftData", systemImage: "list.bullet")
+                }
+        }
+    }
+}
+
+struct ItemsView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var items: [Item]
 

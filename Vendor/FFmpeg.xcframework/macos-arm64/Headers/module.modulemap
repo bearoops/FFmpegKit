@@ -1,0 +1,4 @@
+module FFmpeg [system] {
+    umbrella header "ffmpeg_umbrella.h"
+    export *
+}
