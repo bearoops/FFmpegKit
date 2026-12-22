@@ -129,14 +129,14 @@ public enum FFmpegExamples {
         FFmpegExample(
             id: "trim-exact",
             group: "裁剪与拼接",
-            title: "精确裁剪 1s–4s（重编码）",
-            summary: "从 1 秒处解码并重编码 3 秒，落点精确到帧。",
-            command: "ffmpeg -ss 1 -i input.mp4 -t 3 -c:v h264_videotoolbox -c:a aac trim_exact.mp4",
+            title: "精确裁剪 1s–3s（重编码）",
+            summary: "从 1 秒处解码并重编码 2 秒，落点精确到帧。",
+            command: "ffmpeg -ss 1 -i input.mp4 -t 2 -c:v h264_videotoolbox -c:a aac trim_exact.mp4",
             outputName: "trim_exact.mp4"
         ) { input, outputDir, _ in
             var o = TranscodeOptions(inputURL: input, outputURL: outputDir.appendingPathComponent("trim_exact.mp4"))
             o.startTime = 1
-            o.duration = 3
+            o.duration = 2
             o.videoCodec = FFmpegCodecs.defaultVideoCodec
             o.audioCodec = "aac"
             return o

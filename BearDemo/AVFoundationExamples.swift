@@ -37,10 +37,10 @@ public enum SystemExamples {
         ),
         SystemExample(
             id: "trim",
-            title: "精确裁剪 1s–4s",
+            title: "精确裁剪 1s–3s",
             summary: "AVAssetExportSession 指定 timeRange，系统负责关键帧对齐与重编码。",
             systemAPI: "AVAssetExportSession.timeRange = CMTimeRange(...)",
-            ffmpegCommand: "ffmpeg -ss 1 -i input.mp4 -t 3 -c:v h264_videotoolbox -c:a aac trim.mp4",
+            ffmpegCommand: "ffmpeg -ss 1 -i input.mp4 -t 2 -c:v h264_videotoolbox -c:a aac trim.mp4",
             pairedFFmpegID: "trim-exact",
             outputName: "system_trim.mp4"
         ),
@@ -103,7 +103,7 @@ public enum AVFoundationRunner {
             if example.id == "trim" {
                 session.timeRange = CMTimeRange(
                     start: CMTime(seconds: 1, preferredTimescale: 600),
-                    duration: CMTime(seconds: 3, preferredTimescale: 600)
+                    duration: CMTime(seconds: 2, preferredTimescale: 600)
                 )
             }
             return try await export(session, to: output, started: started, detail: "AVAssetExportSession 导出完成")

@@ -35,7 +35,7 @@
 
 - 信息探测：探测容器与流信息
 - 转码与压缩：H.264 硬编 + AAC；仅换封装（stream copy）；低码率压缩（640×360）
-- 裁剪与拼接：快速裁剪前 3 秒；精确裁剪 1s–4s；拼接两段同参数视频
+- 裁剪与拼接：快速裁剪前 3 秒；精确裁剪 1s–3s；拼接两段同参数视频
 - 滤镜与画面：缩放 + 24fps；中心裁剪；旋转 90°；抽取首帧封面；双遍调色板 GIF
 - 音频与速度：提取 AAC 音轨；移除音轨；视频 2 倍速；音量减半
 - 流媒体封装：生成点播 HLS（m3u8 + ts）
@@ -50,7 +50,7 @@ App 的「系统库对比」Tab 提供 6 个 AVFoundation 示例，与 FFmpeg �
 |---|---|---|
 | 读取媒体信息 | probe | `AVAsset.load(.tracks)` + `formatDescriptions` |
 | 转码压缩 | transcode | `AVAssetExportSession` MediumQuality |
-| 精确裁剪 1s–4s | trim-exact | `AVAssetExportSession.timeRange` |
+| 精确裁剪 1s–3s | trim-exact | `AVAssetExportSession.timeRange` |
 | 抽取首帧封面 | cover | `AVAssetImageGenerator` + ImageIO |
 | 提取音频 | extract-audio | `AVMutableComposition` + Passthrough |
 | 移除音轨 | mute | `AVMutableComposition` + Passthrough |

@@ -114,7 +114,7 @@ enum FFmpegPipeline {
             outStream.pointee.codecpar.pointee.codec_tag = 0
             outStream.pointee.time_base = inputStream.pointee.time_base
             let startPts = options.startTime > 0
-                ? Int64(options.startTime / max(0.0001, av_q2d(inputStream.pointee.time_base)))
+                ? Int64(options.startTime / max(1e-9, av_q2d(inputStream.pointee.time_base)))
                 : 0
             log("\(isVideo ? "视频" : "音频")：stream copy（不重编码）")
             return Pipeline(
@@ -262,7 +262,7 @@ enum FFmpegPipeline {
         log("\(isVideo ? "视频" : "音频")：\(codecName!) · 滤镜 [\(desc)]")
 
         let startPts = options.startTime > 0
-            ? Int64(options.startTime / max(0.0001, av_q2d(inTb)))
+            ? Int64(options.startTime / max(1e-9, av_q2d(inTb)))
             : 0
         return Pipeline(
             mediaType: mediaType, inputIndex: inputIndex, inputStream: inputStream,
@@ -287,7 +287,18 @@ enum FFmpegPipeline {
     ) throws {
         defer { av_frame_unref(frame) }
         let inTb = pipeline.inputStream.pointee.time_base
-        let rawPts = frame.pointee.best_effort_timestamp
+        var rawPts = frame.pointee.best_effort_timestamp
+        // 音频 seek 落点只能到帧边界，可能晚于目标起点：
+        // 整帧在起点前则丢弃；帧跨越起点则裁掉帧前部样本，保证音频从 startTime 精确开始。
+        if pipeline.mediaType == AVMEDIA_TYPE_AUDIO, pipeline.startPts > 0 {
+            let samples = Int64(frame.pointee.nb_samples)
+            if rawPts + samples <= pipeline.startPts { return }
+            if rawPts < pipeline.startPts {
+                let drop = Int(pipeline.startPts - rawPts)
+                dropLeadingAudioSamples(frame, drop: drop)
+                rawPts += Int64(drop)
+            }
+        }
         let pts = rawPts - pipeline.startPts
         let ptsUs = av_rescale_q(pts, inTb, avTimeBaseQ)
         // seek 到关键帧后，先解码再丢弃起始时间之前的帧，避免参考链断裂
@@ -316,6 +327,31 @@ enum FFmpegPipeline {
             try drainEncoder(enc, pipeline: pipeline, packet: packet, outFmt: outFmt, log: log)
         }
         if token.isCancelled { throw FFmpegError.invalidInput("已取消") }
+    }
+
+    /// 从音频帧头部丢弃 drop 个样本（planar / interleaved 均支持），并同步更新 pts 与 nb_samples。
+    private static func dropLeadingAudioSamples(_ frame: UnsafeMutablePointer<AVFrame>, drop: Int) {
+        let total = Int(frame.pointee.nb_samples)
+        guard drop > 0, drop < total else { return }
+        let fmt = AVSampleFormat(rawValue: frame.pointee.format)
+        let bytesPerSample = Int(av_get_bytes_per_sample(fmt))
+        let channels = Int(frame.pointee.ch_layout.nb_channels)
+        let remain = total - drop
+        withUnsafeMutablePointer(to: &frame.pointee.data) { dataPtr in
+            let planes = UnsafeMutableRawPointer(dataPtr).assumingMemoryBound(to: UnsafeMutablePointer<UInt8>?.self)
+            if av_sample_fmt_is_planar(fmt) != 0 {
+                for ch in 0..<channels {
+                    guard let plane = planes[ch] else { continue }
+                    memmove(plane, plane.advanced(by: drop * bytesPerSample), remain * bytesPerSample)
+                }
+            } else if let plane = planes[0] {
+                let stride = bytesPerSample * channels
+                memmove(plane, plane.advanced(by: drop * stride), remain * stride)
+            }
+        }
+        frame.pointee.nb_samples = Int32(remain)
+        frame.pointee.pts += Int64(drop)
+        if frame.pointee.pkt_dts != Int64.min { frame.pointee.pkt_dts += Int64(drop) }
     }
 
     static func drainFilter(

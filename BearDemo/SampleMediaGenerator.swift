@@ -7,6 +7,12 @@ import Foundation
 /// 便于直接体验所有 FFmpeg 示例，无需手动准备素材。
 public enum SampleMediaGenerator {
 
+    /// 仅用于跨队列传递非 Sendable 的 AVFoundation 对象，由调用方保证访问串行。
+    private final class SendableBox<T>: @unchecked Sendable {
+        let value: T
+        init(_ value: T) { self.value = value }
+    }
+
     public static func generateSampleVideo(to url: URL, duration: Double = 3.0) async throws -> URL {
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? FileManager.default.removeItem(at: url)
@@ -75,43 +81,84 @@ public enum SampleMediaGenerator {
             formatDescriptionOut: &audioDesc
         )
 
-        for frame in 0..<totalFrames {
-            let time = CMTime(value: CMTimeValue(frame), timescale: fps)
+        // 由 AVAssetWriter 通过 requestMediaDataWhenReady 驱动写入，避免忙等丢帧或未就绪抛异常
+        let videoQueue = DispatchQueue(label: "SampleMediaGenerator.video")
+        let audioQueue = DispatchQueue(label: "SampleMediaGenerator.audio")
+        let group = DispatchGroup()
+        let audioFormat = audioDesc
 
-            // 视频帧：渐变背景 + 移动的色块
-            if let pixelBuffer = makePixelBuffer(width: width, height: height, index: frame, pool: adaptor.pixelBufferPool) {
-                // AVAssetWriter 未就绪时短暂让出；有限等待避免极端情况下卡死
-                var spins = 0
-                while !videoInput.isReadyForMoreMediaData && spins < 2000 {
-                    await Task.yield()
-                    spins += 1
+        final class WriteState: @unchecked Sendable {
+            var videoIndex = 0
+            var audioIndex = 0
+            var videoFinished = false
+            var audioFinished = false
+            let lock = NSLock()
+        }
+        let state = WriteState()
+        // AVFoundation 对象非 Sendable，但这里各自只在单个串行队列回调中访问，用盒子显式声明
+        let videoBox = SendableBox(videoInput)
+        let audioBox = SendableBox(audioInput)
+        let adaptorBox = SendableBox(adaptor)
+
+        group.enter()
+        videoInput.requestMediaDataWhenReady(on: videoQueue) {
+            while videoBox.value.isReadyForMoreMediaData {
+                state.lock.lock()
+                let index = state.videoIndex
+                state.lock.unlock()
+                guard index < totalFrames else { break }
+                let time = CMTime(value: CMTimeValue(index), timescale: fps)
+                if let pixelBuffer = makePixelBuffer(width: width, height: height, index: index, pool: adaptorBox.value.pixelBufferPool) {
+                    adaptorBox.value.append(pixelBuffer, withPresentationTime: time)
                 }
-                if videoInput.isReadyForMoreMediaData {
-                    adaptor.append(pixelBuffer, withPresentationTime: time)
-                }
+                state.lock.lock()
+                state.videoIndex = index + 1
+                state.lock.unlock()
             }
-
-            // 音频帧：440Hz 正弦波（立体声）
-            if let desc = audioDesc, let sb = makeAudioSampleBuffer(
-                formatDescription: desc,
-                sampleRate: sampleRate,
-                frames: samplesPerFrame,
-                startTime: time,
-                duration: CMTime(value: 1, timescale: fps)
-            ) {
-                var spins = 0
-                while !audioInput.isReadyForMoreMediaData && spins < 2000 {
-                    await Task.yield()
-                    spins += 1
-                }
-                if audioInput.isReadyForMoreMediaData {
-                    audioInput.append(sb)
-                }
+            state.lock.lock()
+            let done = state.videoIndex >= totalFrames && !state.videoFinished
+            if done { state.videoFinished = true }
+            state.lock.unlock()
+            if done {
+                videoBox.value.markAsFinished()
+                group.leave()
             }
         }
 
-        videoInput.markAsFinished()
-        audioInput.markAsFinished()
+        group.enter()
+        audioInput.requestMediaDataWhenReady(on: audioQueue) {
+            while audioBox.value.isReadyForMoreMediaData {
+                state.lock.lock()
+                let index = state.audioIndex
+                state.lock.unlock()
+                guard index < totalFrames else { break }
+                let time = CMTime(value: CMTimeValue(index), timescale: fps)
+                if let desc = audioFormat, let sb = makeAudioSampleBuffer(
+                    formatDescription: desc,
+                    sampleRate: sampleRate,
+                    frames: samplesPerFrame,
+                    startTime: time,
+                    duration: CMTime(value: 1, timescale: fps)
+                ) {
+                    audioBox.value.append(sb)
+                }
+                state.lock.lock()
+                state.audioIndex = index + 1
+                state.lock.unlock()
+            }
+            state.lock.lock()
+            let done = state.audioIndex >= totalFrames && !state.audioFinished
+            if done { state.audioFinished = true }
+            state.lock.unlock()
+            if done {
+                audioBox.value.markAsFinished()
+                group.leave()
+            }
+        }
+
+        await withCheckedContinuation { continuation in
+            group.notify(queue: .global()) { continuation.resume() }
+        }
         await withCheckedContinuation { continuation in
             writer.finishWriting { continuation.resume() }
         }
