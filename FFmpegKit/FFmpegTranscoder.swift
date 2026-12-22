@@ -1,5 +1,9 @@
 import Foundation
+#if SWIFT_PACKAGE
+import CFFmpeg
+#else
 import FFmpeg
+#endif
 
 public struct TranscodeOptions: Sendable {
     public var inputURL: URL

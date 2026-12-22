@@ -20,12 +20,30 @@ iOS / macOS 音视频开发演示工程，包含 **FFmpeg 常用示例** 与 **�
 
 | 目录 | 职责 |
 |---|---|
-| `FFmpegKit/` | 纯桥接库：`FFmpegProbe`、`FFmpegTranscoder`，基于 FFmpeg C API 暴露探测与转码能力 |
+| `FFmpegKit/` | 纯桥接库：`FFmpegProbe`、`FFmpegTranscoder`，基于 FFmpeg C API 暴露探测与转码能力。目录自带 `Package.swift`，支持 SwiftPM |
 | `BearDemo/` | 演示 App：示例定义、SwiftUI 界面、素材生成、系统库对比 |
-| `Vendor/FFmpeg.xcframework` | 自编译的精简 FFmpeg 9.0.3，iOS 真机 / iOS 模拟器 / macOS（arm64） |
+| `Vendor/FFmpeg.xcframework` | Xcode 工程使用的 FFmpeg 9.0.3 精简库（arm64） |
+| `FFmpegKit/Vendor/FFmpeg.xcframework` | SwiftPM 包使用的同一份库副本（内容相同，git 自动去重） |
 | `FFmpegBuild/` | FFmpeg 编译脚本与详细说明，见 [FFmpegBuild/README.md](FFmpegBuild/README.md) |
 
-`FFmpegKit` target 链接 `FFmpeg.xcframework`，`BearDemo` App 链接 `FFmpegKit.framework`；示例代码通过 `import FFmpegKit` 调用桥接 API，不直接依赖 C 接口。
+`FFmpegKit` target 链接 `Vendor/FFmpeg.xcframework`，`BearDemo` App 链接 `FFmpegKit.framework`；示例代码通过 `import FFmpegKit` 调用桥接 API，不直接依赖 C 接口。
+
+### SwiftPM 集成
+
+`FFmpegKit/` 目录同时是一个 SwiftPM 包，外部工程可直接依赖：
+
+```swift
+dependencies: [
+    .package(path: "/path/to/BearDemo/FFmpegKit")
+],
+targets: [
+    .executableTarget(name: "YourApp", dependencies: [
+        .product(name: "FFmpegKit", package: "FFmpegKit")
+    ])
+]
+```
+
+包内 `binaryTarget` 使用 `CFFmpeg` 模块名（Xcode 工程侧用 `FFmpeg`），源码通过 `#if SWIFT_PACKAGE` 条件导入，两个集成路径互不干扰。系统库（VideoToolbox、AVFoundation、zlib 等）已在 `linkerSettings` 中声明。macOS 下验证可直接在包目录执行 `swift build --disable-sandbox`。
 
 ## 构建要求与限制
 

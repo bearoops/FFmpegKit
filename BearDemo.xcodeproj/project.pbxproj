@@ -56,6 +56,17 @@
 		658BFAC530DA07610087B786 /* FFmpegKitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FFmpegKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		BB00000030DA100000000001 /* Exceptions for "FFmpegKit" folder in "FFmpegKit" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Package.swift,
+				Vendor,
+			);
+			target = 658BFABC30DA07600087B786 /* FFmpegKit */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		658BFA8E30DA02400087B786 /* BearDemo */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -64,6 +75,9 @@
 		};
 		658BFABE30DA07600087B786 /* FFmpegKit */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BB00000030DA100000000001 /* Exceptions for "FFmpegKit" folder in "FFmpegKit" target */,
+			);
 			path = FFmpegKit;
 			sourceTree = "<group>";
 		};
@@ -556,6 +570,10 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/FFmpegKit/.build/arm64-apple-macosx/debug",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 1.0;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
@@ -628,6 +646,10 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
 					"@executable_path/../Frameworks",
 					"@loader_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/FFmpegKit/.build/arm64-apple-macosx/debug",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 1.0;
