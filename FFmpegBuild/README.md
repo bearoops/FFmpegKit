@@ -18,7 +18,9 @@
 | `BearDemo/FFmpegExamples.swift` | 16 个示例的配置与等价 CLI 命令 |
 | `BearDemo/FFmpegExamplesView.swift` | SwiftUI 列表：选素材 / 一键运行 / 日志 / 进度 / 分享输出 |
 | `BearDemo/SampleMediaGenerator.swift` | 用 AVFoundation 生成 3 秒带音轨测试视频，开箱即用 |
-| `BearDemo/ContentView.swift` | App 首页 Tab，默认展示「FFmpeg 示例」 |
+| `BearDemo/ContentView.swift` | App 首页 Tab：FFmpeg 示例 / 系统库对比 |
+| `BearDemo/AVFoundationExamples.swift` | 6 个 AVFoundation 系统库示例（探测、转码、裁剪、封面、提取音频、移除音轨） |
+| `BearDemo/SystemCompareView.swift` | 同任务对比界面：一键跑 FFmpeg 与系统库，展示耗时与产物大小 |
 
 **底层库与构建脚本**
 
@@ -39,6 +41,21 @@
 - 流媒体封装：生成点播 HLS（m3u8 + ts）
 
 所有输出保存在 App 的 `Documents/FFmpegOutputs/`，界面可预览路径与日志，并通过系统分享导出。
+
+## 系统库对比
+
+App 的「系统库对比」Tab 提供 6 个 AVFoundation 示例，与 FFmpeg 侧同任务一一配对：
+
+| 任务 | FFmpeg 示例 | 系统 API |
+|---|---|---|
+| 读取媒体信息 | probe | `AVAsset.load(.tracks)` + `formatDescriptions` |
+| 转码压缩 | transcode | `AVAssetExportSession` MediumQuality |
+| 精确裁剪 1s–4s | trim-exact | `AVAssetExportSession.timeRange` |
+| 抽取首帧封面 | cover | `AVAssetImageGenerator` + ImageIO |
+| 提取音频 | extract-audio | `AVMutableComposition` + Passthrough |
+| 移除音轨 | mute | `AVMutableComposition` + Passthrough |
+
+每个示例可「仅运行系统库」，或「一键对比」依次执行 FFmpeg 与系统库实现，显示两边耗时与产物大小。对比数据仅为当前机器单次端到端结果，受素材长度与编码预设影响。
 
 ## 重建 FFmpeg 库
 

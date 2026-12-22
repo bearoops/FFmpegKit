@@ -15,9 +15,9 @@ struct ContentView: View {
                 .tabItem {
                     Label("FFmpeg 示例", systemImage: "film.stack")
                 }
-            ItemsView()
+            SystemCompareView()
                 .tabItem {
-                    Label("SwiftData", systemImage: "list.bullet")
+                    Label("系统库对比", systemImage: "swift")
                 }
         }
     }
