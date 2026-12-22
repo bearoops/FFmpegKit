@@ -2,7 +2,12 @@
 
 FFmpegKit 是一个基于 FFmpeg 9.0.3 C API 的 Swift 桥接库，提供媒体探测与单输入转码两项能力。它只封装底层管线，不包含 UI、示例或业务逻辑。
 
-- 源码：`FFmpegProbe.swift`、`FFmpegTranscoder.swift`
+- 源码（5 个文件）：
+  - `FFmpegProbe.swift`：媒体探测（`FFmpegProbe`、`FFmpegMediaInfo`、`FFmpegStreamInfo`）
+  - `FFmpegTranscoder.swift`：转码门面（`FFmpegTranscoder.run`、日志状态）
+  - `FFmpegPipeline.swift`：内部管线（`Pipeline`、`makePipeline`、`drainFilter`、`drainEncoder`、C 辅助）
+  - `TranscodeTypes.swift`：公开数据类型（`TranscodeOptions`、`TranscodeResult`、`FFmpegCancelToken`）
+  - `FFmpegError.swift`：错误类型（`FFmpegError`）
 - 依赖：`Vendor/FFmpeg.xcframework`（自编译精简构建，arm64，iOS 真机 / iOS 模拟器 / macOS）
 - 平台：iOS 16+ / macOS 13+
 
@@ -29,7 +34,7 @@ FFmpegKit 是一个基于 FFmpeg 9.0.3 C API 的 Swift 桥接库，提供媒体�
 
 ### 2.1 Xcode 工程（framework target）
 
-`BearDemo.xcodeproj` 中的 `FFmpegKit` target 直接编译两个 Swift 源文件，并通过 build settings 链接 `Vendor/FFmpeg.xcframework` 的当前平台切片：
+`BearDemo.xcodeproj` 中的 `FFmpegKit` target 直接编译目录下的 Swift 源文件，并通过 build settings 链接 `Vendor/FFmpeg.xcframework` 的当前平台切片：
 
 - `HEADER_SEARCH_PATHS` / `SWIFT_INCLUDE_PATHS`：`$(SRCROOT)/Vendor/FFmpeg.xcframework/$(FFMPEG_SLICE)/Headers`
 - `OTHER_LDFLAGS`：`libffmpeg.a` + `-lz -lbz2 -lc++ -liconv` + `AudioToolbox / AVFoundation / CoreFoundation / CoreMedia / CoreVideo / VideoToolbox`

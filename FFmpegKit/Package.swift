@@ -19,7 +19,6 @@ let package = Package(
             dependencies: ["CFFmpeg"],
             path: ".",
             exclude: ["Package.swift", "README.md", "Vendor"],
-            sources: ["FFmpegProbe.swift", "FFmpegTranscoder.swift"],
             linkerSettings: [
                 .linkedLibrary("z"),
                 .linkedLibrary("bz2"),
