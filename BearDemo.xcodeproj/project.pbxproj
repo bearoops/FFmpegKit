@@ -61,7 +61,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Package.swift,
-				Vendor,
 			);
 			target = 658BFABC30DA07600087B786 /* FFmpegKit */;
 		};

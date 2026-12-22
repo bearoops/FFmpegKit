@@ -20,7 +20,7 @@ iOS / macOS 音视频开发演示工程，包含 **FFmpeg 常用示例** 与 **�
 
 | 目录 | 职责 |
 |---|---|
-| `FFmpegKit/` | 纯桥接库：`FFmpegProbe`、`FFmpegTranscoder`，基于 FFmpeg C API 暴露探测与转码能力。目录自带 `Package.swift`，支持 SwiftPM |
+| `FFmpegKit/` | 纯桥接库：`FFmpegProbe`、`FFmpegTranscoder`，基于 FFmpeg C API 暴露探测与转码能力。目录自带 `Package.swift`，支持 SwiftPM；技术文档见 [FFmpegKit/README.md](FFmpegKit/README.md) |
 | `BearDemo/` | 演示 App：示例定义、SwiftUI 界面、素材生成、系统库对比 |
 | `Vendor/FFmpeg.xcframework` | Xcode 工程使用的 FFmpeg 9.0.3 精简库（arm64） |
 | `FFmpegKit/Vendor/FFmpeg.xcframework` | SwiftPM 包使用的同一份库副本（内容相同，git 自动去重） |
