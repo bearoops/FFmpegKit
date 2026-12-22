@@ -272,25 +272,6 @@ enum FFmpegPipeline {
 
     // MARK: - 帧/包流转
 
-    /// 从解码器取出所有可解帧，逐帧交给 `processDecodedFrame` 处理。
-    static func pumpDecoder(
-        _ pipeline: Pipeline,
-        frame: UnsafeMutablePointer<AVFrame>,
-        outFrame: UnsafeMutablePointer<AVFrame>,
-        packet: UnsafeMutablePointer<AVPacket>,
-        outFmt: UnsafeMutablePointer<AVFormatContext>,
-        durationUs: Int64?,
-        token: FFmpegCancelToken,
-        log: (String) -> Void
-    ) throws {
-        while avcodec_receive_frame(pipeline.decoder, frame) == 0 {
-            try processDecodedFrame(
-                pipeline, frame: frame, outFrame: outFrame, packet: packet, outFmt: outFmt,
-                durationUs: durationUs, token: token, log: log
-            )
-        }
-    }
-
     /// 处理解码输出的一帧：时间戳过滤与重标定，送入滤镜或编码器并排空输出。
     static func processDecodedFrame(
         _ pipeline: Pipeline,

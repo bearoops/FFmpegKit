@@ -5,7 +5,7 @@ FFmpegKit 是一个基于 FFmpeg 9.0.3 C API 的 Swift 桥接库，提供媒体�
 - 源码（5 个文件）：
   - `FFmpegProbe.swift`：媒体探测（`FFmpegProbe`、`FFmpegMediaInfo`、`FFmpegStreamInfo`）
   - `FFmpegTranscoder.swift`：转码门面（`FFmpegTranscoder.run`、日志状态）
-  - `FFmpegPipeline.swift`：内部管线（`Pipeline`、`makePipeline`、`pumpDecoder`、`processDecodedFrame`、`drainFilter`、`drainEncoder`、C 辅助）
+  - `FFmpegPipeline.swift`：内部管线（`Pipeline`、`makePipeline`、`processDecodedFrame`、`drainFilter`、`drainEncoder`、C 辅助）
   - `TranscodeTypes.swift`：公开数据类型（`TranscodeOptions`、`TranscodeResult`、`FFmpegCancelToken`）
   - `FFmpegError.swift`：错误类型（`FFmpegError`）
 - 依赖：`Vendor/FFmpeg.xcframework`（自编译精简构建，arm64，iOS 真机 / iOS 模拟器 / macOS）
@@ -255,8 +255,8 @@ run(options)
  ├─ 若 startTime > 0：av_seek_frame(BACKWARD)
  ├─ av_read_frame 循环
  │    ├─ 流拷贝：av_packet_rescale_ts → av_interleaved_write_frame
- │    └─ 重编码：avcodec_send_packet → pumpDecoder
- │         └─ receive_frame → 时间戳相对化 → buffer source → drainFilter
+ │    └─ 重编码：avcodec_send_packet → while avcodec_receive_frame → processDecodedFrame
+ │         └─ 时间戳相对化 → buffer source → drainFilter
  │              └─ buffersink → 帧校验 → avcodec_send_frame → drainEncoder
  └─ 冲刷解码器/滤镜/编码器 → av_write_trailer → 返回 TranscodeResult
 ```
@@ -271,7 +271,7 @@ run(options)
 
 - 解码帧的时间戳以输入流 `time_base` 表示，减去 `pipeline.startPts` 后相对化。
 - `startTime` 换算为流内 PTS：`Int64(startTime / av_q2d(time_base))`。
-- 重编码路径：`startTime` 时 seek 到最近关键帧后**继续解码**，在 `pumpDecoder` 中丢弃 `ptsUs < 0` 的帧（保证参考链完整）；`duration` 之后的帧同样丢弃。包级不跳过，避免关键帧丢失导致无法解码。
+- 重编码路径：`startTime` 时 seek 到最近关键帧后**继续解码**，在 `processDecodedFrame` 中丢弃 `ptsUs < 0` 的帧（保证参考链完整）；`duration` 之后的帧同样丢弃。包级不跳过，避免关键帧丢失导致无法解码。
 - 流拷贝路径：按包级 `pts < startPts` 跳过起始段。
 - 送入滤镜前将 PTS 从输入 `time_base` 重标定到 buffer source 的 `time_base`；滤镜输出再重标定到编码器 `time_base`；编码包重标定到输出流 `time_base`。
 - 进度按包 PTS 计算：`processedUs / totalUs`（`totalUs = duration ?? 输入容器时长`），完成时补发 1.0。

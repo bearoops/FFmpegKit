@@ -190,10 +190,12 @@ public enum FFmpegTranscoder {
                 if sendResult < 0 && sendResult != avError(EAGAIN) {
                     log("发送包到解码器失败: \(sendResult)")
                 }
-                try FFmpegPipeline.pumpDecoder(
-                    pipeline, frame: frame, outFrame: outFrame, packet: packet, outFmt: outFmt,
-                    durationUs: durationUs, token: token, log: log
-                )
+                while avcodec_receive_frame(pipeline.decoder, frame) == 0 {
+                    try FFmpegPipeline.processDecodedFrame(
+                        pipeline, frame: frame, outFrame: outFrame, packet: packet, outFmt: outFmt,
+                        durationUs: durationUs, token: token, log: log
+                    )
+                }
             } else if let outStream = pipeline.outputStream {
                 av_packet_rescale_ts(packet, inTb, outStream.pointee.time_base)
                 packet.pointee.stream_index = Int32(pipeline.outputIndex)
@@ -208,10 +210,12 @@ public enum FFmpegTranscoder {
         for pipeline in pipelines {
             guard let enc = pipeline.encoder else { continue }
             avcodec_send_packet(pipeline.decoder, nil)
-            try FFmpegPipeline.pumpDecoder(
-                pipeline, frame: frame, outFrame: outFrame, packet: packet, outFmt: outFmt,
-                durationUs: durationUs, token: token, log: log
-            )
+            while avcodec_receive_frame(pipeline.decoder, frame) == 0 {
+                try FFmpegPipeline.processDecodedFrame(
+                    pipeline, frame: frame, outFrame: outFrame, packet: packet, outFmt: outFmt,
+                    durationUs: durationUs, token: token, log: log
+                )
+            }
             if let src = pipeline.src, let graph = pipeline.graph, let sink = pipeline.sink {
                 _ = av_buffersrc_add_frame_flags(src, nil, 0)
                 try FFmpegPipeline.drainFilter(graph: graph, sink: sink, pipeline: pipeline,
