@@ -132,7 +132,7 @@ public enum FFmpegTranscoder {
         var headerResult = avformat_write_header(outFmt, &headerOptions)
         guard headerResult >= 0 else { throw FFmpegError.from(headerResult) }
 
-        // 定位起始点
+        // 定位起始点：向后 seek 到目标时间之前最近的关键帧，多余部分由后续解码/包过滤丢弃
         if options.startTime > 0 {
             let target = Int64(options.startTime * Double(AV_TIME_BASE))
             let seekResult = av_seek_frame(inFmt, -1, target, AVSEEK_FLAG_BACKWARD)
@@ -158,6 +158,8 @@ public enum FFmpegTranscoder {
         var processedUs: Int64 = 0
         let totalUs = durationUs ?? (inFmt.pointee.duration > 0 ? inFmt.pointee.duration : 0)
 
+        // 遍历输入容器的「压缩包」：av_read_frame 每次从 demuxer 读出一个 AVPacket
+        // （通常是 1 帧视频或若干帧音频的编码数据），按 stream_index 分发给对应的 Pipeline。
         while av_read_frame(inFmt, packet) >= 0 {
             if token.isCancelled {
                 av_packet_unref(packet)
@@ -186,10 +188,13 @@ public enum FFmpegTranscoder {
             }
 
             if pipeline.encoder != nil {
+                // 把压缩包送入解码器；EAGAIN 表示解码器队列已满，属正常流控，不是错误
                 let sendResult = avcodec_send_packet(pipeline.decoder, packet)
                 if sendResult < 0 && sendResult != avError(EAGAIN) {
                     log("发送包到解码器失败: \(sendResult)")
                 }
+                // 遍历解码器输出的「原始帧」：一个压缩包可能解码出 0～多帧
+                // （如 B 帧重排、音频帧拆分），循环取完当前所有可输出的 AVFrame。
                 while avcodec_receive_frame(pipeline.decoder, frame) == 0 {
                     try FFmpegPipeline.processDecodedFrame(
                         pipeline, frame: frame, outFrame: outFrame, packet: packet, outFmt: outFmt,
@@ -197,6 +202,7 @@ public enum FFmpegTranscoder {
                     )
                 }
             } else if let outStream = pipeline.outputStream {
+                // 流拷贝：不经过解码，重标定时间戳后直接写入输出容器
                 av_packet_rescale_ts(packet, inTb, outStream.pointee.time_base)
                 packet.pointee.stream_index = Int32(pipeline.outputIndex)
                 let writeResult = av_interleaved_write_frame(outFmt, packet)
@@ -206,9 +212,10 @@ public enum FFmpegTranscoder {
             av_packet_unref(packet)
         }
 
-        // 冲刷解码器 / 滤镜 / 编码器
+        // 冲刷解码器 / 滤镜 / 编码器：逐级送 EOF 并取完内部残留的帧和包
         for pipeline in pipelines {
             guard let enc = pipeline.encoder else { continue }
+            // 送 nil 通知解码器输入结束，再取完解码器内部缓存的剩余帧
             avcodec_send_packet(pipeline.decoder, nil)
             while avcodec_receive_frame(pipeline.decoder, frame) == 0 {
                 try FFmpegPipeline.processDecodedFrame(
@@ -217,10 +224,12 @@ public enum FFmpegTranscoder {
                 )
             }
             if let src = pipeline.src, let graph = pipeline.graph, let sink = pipeline.sink {
+                // 向滤镜图送 EOF，再取完滤镜缓冲中的剩余帧
                 _ = av_buffersrc_add_frame_flags(src, nil, 0)
                 try FFmpegPipeline.drainFilter(graph: graph, sink: sink, pipeline: pipeline,
                                 outFrame: outFrame, packet: packet, outFmt: outFmt, log: log)
             }
+            // 向编码器送 EOF，再取完编码器内部残留的压缩包
             avcodec_send_frame(enc, nil)
             try FFmpegPipeline.drainEncoder(enc, pipeline: pipeline, packet: packet, outFmt: outFmt, log: log)
             pipeline.finished = true

@@ -232,6 +232,7 @@ enum FFmpegPipeline {
             throw FFmpegError.invalidInput("无法创建输出流")
         }
 
+        // 视频参数取自滤镜输出 link；帧率按输入 r_frame_rate 换算为 time_base，gop=30、无 B 帧便于硬编
         if isVideo {
             enc.pointee.width = link.w
             enc.pointee.height = link.h
@@ -245,6 +246,7 @@ enum FFmpegPipeline {
             enc.pointee.max_b_frames = 0
             enc.pointee.bit_rate = options.videoBitRate
         } else {
+            // 音频参数取自滤镜输出 link，time_base = 1 / sample_rate
             enc.pointee.sample_rate = link.sample_rate > 0 ? link.sample_rate : codecPar.sample_rate
             enc.pointee.ch_layout = link.ch_layout
             enc.pointee.sample_fmt = av_get_sample_fmt(sampleFmtName)
@@ -328,6 +330,7 @@ enum FFmpegPipeline {
         guard let enc = pipeline.encoder else { return }
         let srcTb = sink.pointee.inputs[0]!.pointee.time_base
         let encTb = enc.pointee.time_base
+        // 遍历滤镜输出的「原始帧」：每次从 buffersink 取一帧，校验后送入编码器
         while av_buffersink_get_frame(sink, outFrame) == 0 {
             let frameIsAudio = pipeline.mediaType == AVMEDIA_TYPE_AUDIO
             let hasData = outFrame.pointee.data.0 != nil
@@ -355,6 +358,7 @@ enum FFmpegPipeline {
         log: (String) -> Void
     ) throws {
         guard let outStream = pipeline.outputStream else { return }
+        // 遍历编码器输出的「压缩包」：每次取一个 AVPacket，重标定时间戳后写入输出容器
         while avcodec_receive_packet(enc, packet) == 0 {
             if let maxFrames = pipeline.maxFrames, pipeline.frameCount >= maxFrames {
                 av_packet_unref(packet)
