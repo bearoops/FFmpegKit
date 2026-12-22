@@ -13,20 +13,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		658BFA9C30DA02410087B786 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 658BFA8430DA02400087B786 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 658BFA8B30DA02400087B786;
-			remoteInfo = BearDemo;
-		};
-		658BFAA630DA02410087B786 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 658BFA8430DA02400087B786 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 658BFA8B30DA02400087B786;
-			remoteInfo = BearDemo;
-		};
 		658BFAC730DA07610087B786 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 658BFA8430DA02400087B786 /* Project object */;
@@ -66,8 +52,6 @@
 
 /* Begin PBXFileReference section */
 		658BFA8C30DA02400087B786 /* BearDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BearDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		658BFA9B30DA02410087B786 /* BearDemoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BearDemoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		658BFAA530DA02410087B786 /* BearDemoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BearDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		658BFABD30DA07600087B786 /* FFmpegKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = FFmpegKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		658BFAC530DA07610087B786 /* FFmpegKitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FFmpegKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -76,16 +60,6 @@
 		658BFA8E30DA02400087B786 /* BearDemo */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = BearDemo;
-			sourceTree = "<group>";
-		};
-		658BFA9E30DA02410087B786 /* BearDemoTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BearDemoTests;
-			sourceTree = "<group>";
-		};
-		658BFAA830DA02410087B786 /* BearDemoUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BearDemoUITests;
 			sourceTree = "<group>";
 		};
 		658BFABE30DA07600087B786 /* FFmpegKit */ = {
@@ -106,20 +80,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				658BFAD030DA07610087B786 /* FFmpegKit.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		658BFA9830DA02410087B786 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		658BFAA230DA02410087B786 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -145,8 +105,6 @@
 			isa = PBXGroup;
 			children = (
 				658BFA8E30DA02400087B786 /* BearDemo */,
-				658BFA9E30DA02410087B786 /* BearDemoTests */,
-				658BFAA830DA02410087B786 /* BearDemoUITests */,
 				658BFABE30DA07600087B786 /* FFmpegKit */,
 				658BFACB30DA07610087B786 /* FFmpegKitTests */,
 				658BFA8D30DA02400087B786 /* Products */,
@@ -157,8 +115,6 @@
 			isa = PBXGroup;
 			children = (
 				658BFA8C30DA02400087B786 /* BearDemo.app */,
-				658BFA9B30DA02410087B786 /* BearDemoTests.xctest */,
-				658BFAA530DA02410087B786 /* BearDemoUITests.xctest */,
 				658BFABD30DA07600087B786 /* FFmpegKit.framework */,
 				658BFAC530DA07610087B786 /* FFmpegKitTests.xctest */,
 			);
@@ -201,52 +157,6 @@
 			productName = BearDemo;
 			productReference = 658BFA8C30DA02400087B786 /* BearDemo.app */;
 			productType = "com.apple.product-type.application";
-		};
-		658BFA9A30DA02410087B786 /* BearDemoTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 658BFAB230DA02410087B786 /* Build configuration list for PBXNativeTarget "BearDemoTests" */;
-			buildPhases = (
-				658BFA9730DA02410087B786 /* Sources */,
-				658BFA9830DA02410087B786 /* Frameworks */,
-				658BFA9930DA02410087B786 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				658BFA9D30DA02410087B786 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				658BFA9E30DA02410087B786 /* BearDemoTests */,
-			);
-			name = BearDemoTests;
-			packageProductDependencies = (
-			);
-			productName = BearDemoTests;
-			productReference = 658BFA9B30DA02410087B786 /* BearDemoTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		658BFAA430DA02410087B786 /* BearDemoUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 658BFAB530DA02410087B786 /* Build configuration list for PBXNativeTarget "BearDemoUITests" */;
-			buildPhases = (
-				658BFAA130DA02410087B786 /* Sources */,
-				658BFAA230DA02410087B786 /* Frameworks */,
-				658BFAA330DA02410087B786 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				658BFAA730DA02410087B786 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				658BFAA830DA02410087B786 /* BearDemoUITests */,
-			);
-			name = BearDemoUITests;
-			packageProductDependencies = (
-			);
-			productName = BearDemoUITests;
-			productReference = 658BFAA530DA02410087B786 /* BearDemoUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		658BFABC30DA07600087B786 /* FFmpegKit */ = {
 			isa = PBXNativeTarget;
@@ -308,14 +218,6 @@
 					658BFA8B30DA02400087B786 = {
 						CreatedOnToolsVersion = 26.2;
 					};
-					658BFA9A30DA02410087B786 = {
-						CreatedOnToolsVersion = 26.2;
-						TestTargetID = 658BFA8B30DA02400087B786;
-					};
-					658BFAA430DA02410087B786 = {
-						CreatedOnToolsVersion = 26.2;
-						TestTargetID = 658BFA8B30DA02400087B786;
-					};
 					658BFABC30DA07600087B786 = {
 						CreatedOnToolsVersion = 26.2;
 					};
@@ -340,8 +242,6 @@
 			projectRoot = "";
 			targets = (
 				658BFA8B30DA02400087B786 /* BearDemo */,
-				658BFA9A30DA02410087B786 /* BearDemoTests */,
-				658BFAA430DA02410087B786 /* BearDemoUITests */,
 				658BFABC30DA07600087B786 /* FFmpegKit */,
 				658BFAC430DA07610087B786 /* FFmpegKitTests */,
 			);
@@ -350,20 +250,6 @@
 
 /* Begin PBXResourcesBuildPhase section */
 		658BFA8A30DA02400087B786 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		658BFA9930DA02410087B786 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		658BFAA330DA02410087B786 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -394,20 +280,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		658BFA9730DA02410087B786 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		658BFAA130DA02410087B786 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		658BFAB930DA07600087B786 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -425,16 +297,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		658BFA9D30DA02410087B786 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 658BFA8B30DA02400087B786 /* BearDemo */;
-			targetProxy = 658BFA9C30DA02410087B786 /* PBXContainerItemProxy */;
-		};
-		658BFAA730DA02410087B786 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 658BFA8B30DA02400087B786 /* BearDemo */;
-			targetProxy = 658BFAA630DA02410087B786 /* PBXContainerItemProxy */;
-		};
 		658BFAC830DA07610087B786 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 658BFABC30DA07600087B786 /* FFmpegKit */;
@@ -665,108 +527,6 @@
 			};
 			name = Release;
 		};
-		658BFAB330DA02410087B786 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = S8355PYJ5H;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bear.tools.BearDemoTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BearDemo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BearDemo";
-				XROS_DEPLOYMENT_TARGET = 26.2;
-			};
-			name = Debug;
-		};
-		658BFAB430DA02410087B786 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = S8355PYJ5H;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bear.tools.BearDemoTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BearDemo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BearDemo";
-				XROS_DEPLOYMENT_TARGET = 26.2;
-			};
-			name = Release;
-		};
-		658BFAB630DA02410087B786 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = S8355PYJ5H;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bear.tools.BearDemoUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_TARGET_NAME = BearDemo;
-				XROS_DEPLOYMENT_TARGET = 26.2;
-			};
-			name = Debug;
-		};
-		658BFAB730DA02410087B786 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = S8355PYJ5H;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bear.tools.BearDemoUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = auto;
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_TARGET_NAME = BearDemo;
-				XROS_DEPLOYMENT_TARGET = 26.2;
-			};
-			name = Release;
-		};
 		658BFAD330DA07610087B786 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -980,24 +740,6 @@
 			buildConfigurations = (
 				658BFAB030DA02410087B786 /* Debug */,
 				658BFAB130DA02410087B786 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		658BFAB230DA02410087B786 /* Build configuration list for PBXNativeTarget "BearDemoTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				658BFAB330DA02410087B786 /* Debug */,
-				658BFAB430DA02410087B786 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		658BFAB530DA02410087B786 /* Build configuration list for PBXNativeTarget "BearDemoUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				658BFAB630DA02410087B786 /* Debug */,
-				658BFAB730DA02410087B786 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
