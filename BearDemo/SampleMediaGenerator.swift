@@ -196,7 +196,8 @@ public enum SampleMediaGenerator {
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
 
         // 随帧移动的彩色方块，便于观察旋转/裁剪/缩放/倍速效果
-        let progress = Double(index % 60) / 60.0
+        // 进度条按 0...1 走满：首帧 0，第 60 帧到达 1.0
+        let progress = Double(min(index % 60, 59)) / 59.0
         let squareSize: CGFloat = 120
         let x = CGFloat(progress) * CGFloat(width - Int(squareSize))
         context.setFillColor(CGColor(red: 0.95, green: 0.35, blue: 0.25, alpha: 1))
