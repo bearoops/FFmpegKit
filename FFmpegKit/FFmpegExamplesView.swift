@@ -5,6 +5,7 @@ public struct FFmpegExamplesView: View {
     @State private var inputURL: URL?
     @State private var secondURL: URL?
     @State private var mediaInfo: FFmpegMediaInfo?
+    @State private var probeResult: FFmpegMediaInfo?
     @State private var runningExample: FFmpegExample?
     @State private var progress: Double = 0
     @State private var logs: [String] = []
@@ -33,6 +34,23 @@ public struct FFmpegExamplesView: View {
                 }
                 if let result {
                     resultSection(result)
+                }
+                if let probe = probeResult {
+                    Section {
+                        Text("容器：\(probe.formatName) · 时长：\(probe.durationText)")
+                        Text("总码率：\(probe.bitRate) bps · 文件大小：\(probe.size) bytes")
+                        ForEach(probe.streams) { stream in
+                            HStack {
+                                Text("#\(stream.index) \(stream.mediaType)")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                                Text(stream.summary)
+                                    .font(.caption)
+                            }
+                        }
+                    } header: {
+                        Text("探测结果")
+                    }
                 }
                 if let errorMessage {
                     Section {
@@ -280,6 +298,7 @@ public struct FFmpegExamplesView: View {
     private func setInput(_ url: URL) async {
         inputURL = url
         result = nil
+        probeResult = nil
         do {
             mediaInfo = try await Task.detached(priority: .userInitiated) {
                 try FFmpegProbe.probe(url)
@@ -294,21 +313,40 @@ public struct FFmpegExamplesView: View {
         guard let inputURL else { return }
         errorMessage = nil
         result = nil
+        probeResult = nil
         logs = []
         progress = 0
-        let token = FFmpegCancelToken()
-        cancelToken = token
         runningExample = example
 
+        // 探测示例走 FFmpegProbe，不进入转码管线
+        if example.isProbeOnly {
+            do {
+                let info = try await Task.detached(priority: .userInitiated) {
+                    try FFmpegProbe.probe(inputURL)
+                }.value
+                mediaInfo = info
+                probeResult = info
+                logs = [
+                    "容器: \(info.formatName)",
+                    "时长: \(info.durationText) · 码率: \(info.bitRate) bps · 大小: \(info.size) bytes"
+                ] + info.streams.map { "[\($0.index)] \($0.mediaType): \($0.summary)" }
+                progress = 1
+            } catch {
+                errorMessage = "探测失败：\(error.localizedDescription)"
+            }
+            runningExample = nil
+            return
+        }
+
+        let token = FFmpegCancelToken()
+        cancelToken = token
         do {
             let options = try example.makeOptions(inputURL, outputDirectory, secondURL)
             let finished = try await Task.detached(priority: .userInitiated) {
                 try FFmpegTranscoder.run(options, cancelToken: token)
             }.value
             result = finished
-            if !example.isProbeOnly {
-                logs = finished.logs.split(separator: "\n").map(String.init)
-            }
+            logs = finished.logs.split(separator: "\n").map(String.init)
         } catch {
             errorMessage = "\(example.title) 失败：\(error.localizedDescription)"
             logs = FFmpegTranscoder.lastErrorLogs

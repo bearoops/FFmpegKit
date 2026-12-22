@@ -57,8 +57,9 @@ public enum FFmpegExamples {
             command: "ffprobe -v error -show_format -show_streams input.mp4",
             outputName: "",
             isProbeOnly: true
-        ) { _, _, _ in
-            fatalError("probe 示例不走转码管线")
+        ) { input, _, _ in
+            // 探测示例由界面直接调用 FFmpegProbe，不会走转码管线；此处仅满足接口约定
+            TranscodeOptions(inputURL: input, outputURL: input)
         },
 
         // MARK: 转码与封装
