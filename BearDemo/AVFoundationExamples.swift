@@ -86,7 +86,7 @@ public enum AVFoundationRunner {
     public static func run(_ example: SystemExample, input: URL, outputDir: URL) async throws -> SystemRunResult {
         let started = Date()
         try FileManager.default.createDirectory(at: outputDir, withIntermediateDirectories: true)
-        let asset = AVAsset(url: input)
+        let asset = AVURLAsset(url: input)
 
         switch example.id {
         case "probe":
