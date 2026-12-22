@@ -158,58 +158,6 @@ public enum FFmpegTranscoder {
         var processedUs: Int64 = 0
         let totalUs = durationUs ?? (inFmt.pointee.duration > 0 ? inFmt.pointee.duration : 0)
 
-        func pumpDecoder(_ pipeline: Pipeline) throws {
-            let dec = pipeline.decoder
-            let enc = pipeline.encoder
-            let graph = pipeline.graph
-            let src = pipeline.src
-            let sink = pipeline.sink
-
-            while avcodec_receive_frame(dec, frame) == 0 {
-                let inTb = pipeline.inputStream.pointee.time_base
-                let rawPts = frame.pointee.best_effort_timestamp
-                let pts = rawPts - pipeline.startPts
-                let ptsUs = av_rescale_q(pts, inTb, avTimeBaseQ)
-                // seek 到关键帧后，先解码再丢弃起始时间之前的帧，避免参考链断裂
-                if ptsUs < 0 {
-                    av_frame_unref(frame)
-                    continue
-                }
-                if durationUs != nil && ptsUs >= durationUs! {
-                    av_frame_unref(frame)
-                    continue
-                }
-                if let enc {
-                    let encTb = enc.pointee.time_base
-                    if let src {
-                        let srcLink = src.pointee.outputs[0]!.pointee
-                        frame.pointee.pts = av_rescale_q(pts, inTb, srcLink.time_base)
-                    } else {
-                        frame.pointee.pts = av_rescale_q(pts, inTb, encTb)
-                    }
-                    frame.pointee.pkt_dts = frame.pointee.pts
-                    let sendToFilter = src != nil
-                        ? av_buffersrc_add_frame_flags(src, frame, Int32(AV_BUFFERSRC_FLAG_KEEP_REF))
-                        : avcodec_send_frame(enc, frame)
-                    if sendToFilter < 0 {
-                        log("送入滤镜/编码器失败: \(sendToFilter)")
-                    }
-                    if let graph, let sink {
-                        try FFmpegPipeline.drainFilter(graph: graph, sink: sink, pipeline: pipeline,
-                                        outFrame: outFrame, packet: packet, outFmt: outFmt, log: log)
-                    } else {
-                        try FFmpegPipeline.drainEncoder(enc, pipeline: pipeline, packet: packet, outFmt: outFmt, log: log)
-                    }
-                } else if let outStream = pipeline.outputStream {
-                    // 流拷贝：直接把 AVPacket 时间戳重标定后写入目标容器
-                    // 此处不由 pumpDecoder 处理，见下方 av_read_frame 分支
-                    _ = outStream
-                }
-                av_frame_unref(frame)
-                if token.isCancelled { throw FFmpegError.invalidInput("已取消") }
-            }
-        }
-
         while av_read_frame(inFmt, packet) >= 0 {
             if token.isCancelled {
                 av_packet_unref(packet)
@@ -242,7 +190,10 @@ public enum FFmpegTranscoder {
                 if sendResult < 0 && sendResult != avError(EAGAIN) {
                     log("发送包到解码器失败: \(sendResult)")
                 }
-                try pumpDecoder(pipeline)
+                try FFmpegPipeline.pumpDecoder(
+                    pipeline, frame: frame, outFrame: outFrame, packet: packet, outFmt: outFmt,
+                    durationUs: durationUs, token: token, log: log
+                )
             } else if let outStream = pipeline.outputStream {
                 av_packet_rescale_ts(packet, inTb, outStream.pointee.time_base)
                 packet.pointee.stream_index = Int32(pipeline.outputIndex)
@@ -257,7 +208,10 @@ public enum FFmpegTranscoder {
         for pipeline in pipelines {
             guard let enc = pipeline.encoder else { continue }
             avcodec_send_packet(pipeline.decoder, nil)
-            try pumpDecoder(pipeline)
+            try FFmpegPipeline.pumpDecoder(
+                pipeline, frame: frame, outFrame: outFrame, packet: packet, outFmt: outFmt,
+                durationUs: durationUs, token: token, log: log
+            )
             if let src = pipeline.src, let graph = pipeline.graph, let sink = pipeline.sink {
                 _ = av_buffersrc_add_frame_flags(src, nil, 0)
                 try FFmpegPipeline.drainFilter(graph: graph, sink: sink, pipeline: pipeline,

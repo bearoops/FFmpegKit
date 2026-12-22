@@ -272,6 +272,64 @@ enum FFmpegPipeline {
 
     // MARK: - 帧/包流转
 
+    /// 从解码器取出所有可解帧，按起始时间/时长过滤后送入滤镜或编码器。
+    static func pumpDecoder(
+        _ pipeline: Pipeline,
+        frame: UnsafeMutablePointer<AVFrame>,
+        outFrame: UnsafeMutablePointer<AVFrame>,
+        packet: UnsafeMutablePointer<AVPacket>,
+        outFmt: UnsafeMutablePointer<AVFormatContext>,
+        durationUs: Int64?,
+        token: FFmpegCancelToken,
+        log: (String) -> Void
+    ) throws {
+        let dec = pipeline.decoder
+        let enc = pipeline.encoder
+        let graph = pipeline.graph
+        let src = pipeline.src
+        let sink = pipeline.sink
+
+        while avcodec_receive_frame(dec, frame) == 0 {
+            let inTb = pipeline.inputStream.pointee.time_base
+            let rawPts = frame.pointee.best_effort_timestamp
+            let pts = rawPts - pipeline.startPts
+            let ptsUs = av_rescale_q(pts, inTb, avTimeBaseQ)
+            // seek 到关键帧后，先解码再丢弃起始时间之前的帧，避免参考链断裂
+            if ptsUs < 0 {
+                av_frame_unref(frame)
+                continue
+            }
+            if let durationUs, ptsUs >= durationUs {
+                av_frame_unref(frame)
+                continue
+            }
+            if let enc {
+                let encTb = enc.pointee.time_base
+                if let src {
+                    let srcLink = src.pointee.outputs[0]!.pointee
+                    frame.pointee.pts = av_rescale_q(pts, inTb, srcLink.time_base)
+                } else {
+                    frame.pointee.pts = av_rescale_q(pts, inTb, encTb)
+                }
+                frame.pointee.pkt_dts = frame.pointee.pts
+                let sendToFilter = src != nil
+                    ? av_buffersrc_add_frame_flags(src, frame, Int32(AV_BUFFERSRC_FLAG_KEEP_REF))
+                    : avcodec_send_frame(enc, frame)
+                if sendToFilter < 0 {
+                    log("送入滤镜/编码器失败: \(sendToFilter)")
+                }
+                if let graph, let sink {
+                    try drainFilter(graph: graph, sink: sink, pipeline: pipeline,
+                                    outFrame: outFrame, packet: packet, outFmt: outFmt, log: log)
+                } else {
+                    try drainEncoder(enc, pipeline: pipeline, packet: packet, outFmt: outFmt, log: log)
+                }
+            }
+            av_frame_unref(frame)
+            if token.isCancelled { throw FFmpegError.invalidInput("已取消") }
+        }
+    }
+
     static func drainFilter(
         graph: UnsafeMutablePointer<AVFilterGraph>,
         sink: UnsafeMutablePointer<AVFilterContext>,
