@@ -1,5 +1,6 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import FFmpegKit
 
 public struct FFmpegExamplesView: View {
     @State private var inputURL: URL?

@@ -79,9 +79,16 @@ public enum SampleMediaGenerator {
             let time = CMTime(value: CMTimeValue(frame), timescale: fps)
 
             // 视频帧：渐变背景 + 移动的色块
-            if let pixelBuffer = makePixelBuffer(width: width, height: height, index: frame, pool: adaptor.pixelBufferPool),
-               videoInput.isReadyForMoreMediaData {
-                adaptor.append(pixelBuffer, withPresentationTime: time)
+            if let pixelBuffer = makePixelBuffer(width: width, height: height, index: frame, pool: adaptor.pixelBufferPool) {
+                // AVAssetWriter 未就绪时短暂让出；有限等待避免极端情况下卡死
+                var spins = 0
+                while !videoInput.isReadyForMoreMediaData && spins < 2000 {
+                    await Task.yield()
+                    spins += 1
+                }
+                if videoInput.isReadyForMoreMediaData {
+                    adaptor.append(pixelBuffer, withPresentationTime: time)
+                }
             }
 
             // 音频帧：440Hz 正弦波（立体声）
@@ -92,6 +99,11 @@ public enum SampleMediaGenerator {
                 startTime: time,
                 duration: CMTime(value: 1, timescale: fps)
             ) {
+                var spins = 0
+                while !audioInput.isReadyForMoreMediaData && spins < 2000 {
+                    await Task.yield()
+                    spins += 1
+                }
                 if audioInput.isReadyForMoreMediaData {
                     audioInput.append(sb)
                 }

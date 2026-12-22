@@ -1,20 +1,33 @@
 # BearDemo 的 FFmpeg 示例
 
-在已建好的 `FFmpegKit` framework target 中，基于 FFmpeg C API 集成 16 个常用示例，并提供 SwiftUI 演示界面。
+`FFmpegKit` 是纯桥接库：只暴露基于 FFmpeg C API 的通用能力（探测、转码、取消、进度），不含任何示例或界面代码。16 个常用示例与 SwiftUI 演示界面位于 `BearDemo` App target。
 
 ## 结构
+
+**桥接库 `FFmpegKit/`**
 
 | 路径 | 说明 |
 |---|---|
 | `FFmpegKit/FFmpegTranscoder.swift` | 转码引擎：解封装 → 解码 → 滤镜 → 编码 → 封装，支持流拷贝、裁剪、进度与取消 |
-| `FFmpegKit/FFmpegProbe.swift` | 等价于 `ffprobe -show_format -show_streams` |
-| `FFmpegKit/FFmpegExamples.swift` | 16 个示例的配置与等价 CLI 命令 |
-| `FFmpegKit/FFmpegExamplesView.swift` | SwiftUI 列表：选素材 / 一键运行 / 日志 / 进度 / 分享输出 |
-| `FFmpegKit/SampleMediaGenerator.swift` | 用 AVFoundation 生成 3 秒带音轨测试视频，开箱即用 |
+| `FFmpegKit/FFmpegProbe.swift` | 等价于 `ffprobe -show_format -show_streams`，含 `FFmpegError` 定义 |
+
+**演示 App `BearDemo/`**
+
+| 路径 | 说明 |
+|---|---|
+| `BearDemo/FFmpegExamples.swift` | 16 个示例的配置与等价 CLI 命令 |
+| `BearDemo/FFmpegExamplesView.swift` | SwiftUI 列表：选素材 / 一键运行 / 日志 / 进度 / 分享输出 |
+| `BearDemo/SampleMediaGenerator.swift` | 用 AVFoundation 生成 3 秒带音轨测试视频，开箱即用 |
+| `BearDemo/ContentView.swift` | App 首页 Tab，默认展示「FFmpeg 示例」 |
+
+**底层库与构建脚本**
+
+| 路径 | 说明 |
+|---|---|
 | `Vendor/FFmpeg.xcframework` | 自编译的精简 FFmpeg 9.0.3（iOS 真机 / iOS 模拟器 / macOS，arm64） |
 | `FFmpegBuild/build_ffmpeg_xcframework.sh` | 从 FFmpeg 源码重建 xcframework 的脚本 |
 
-工程配置：`FFmpegKit` target 的 `HEADER_SEARCH_PATHS` / `SWIFT_INCLUDE_PATHS` / `OTHER_LDFLAGS` 指向当前平台的 xcframework 切片；`BearDemo` App 已链接 `FFmpegKit.framework`，首页 Tab 为「FFmpeg 示例」。
+工程配置：`FFmpegKit` target 的 `HEADER_SEARCH_PATHS` / `SWIFT_INCLUDE_PATHS` / `OTHER_LDFLAGS` 指向当前平台的 xcframework 切片；`BearDemo` App 已链接 `FFmpegKit.framework`。示例文件通过 `import FFmpegKit` 调用桥接 API。
 
 ## 示例清单
 

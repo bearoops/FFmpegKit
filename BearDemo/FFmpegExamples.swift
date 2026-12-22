@@ -1,4 +1,5 @@
 import Foundation
+import FFmpegKit
 
 /// 按运行平台选择可用的 H.264 编码器：
 /// 真机与 macOS 使用 VideoToolbox 硬编；iOS 模拟器 SDK 无 VideoToolbox，使用内置 mpeg4 软编。

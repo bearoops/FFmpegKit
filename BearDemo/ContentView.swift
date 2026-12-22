@@ -7,7 +7,6 @@
 
 import SwiftUI
 import SwiftData
-import FFmpegKit
 
 struct ContentView: View {
     var body: some View {
