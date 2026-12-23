@@ -19,6 +19,10 @@ struct ContentView: View {
                 .tabItem {
                     Label("系统库对比", systemImage: "swift")
                 }
+            ToolboxExamplesView()
+                .tabItem {
+                    Label("底层框架", systemImage: "cpu")
+                }
         }
     }
 }

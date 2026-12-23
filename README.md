@@ -1,20 +1,21 @@
 # BearDemo
 
-iOS / macOS 音视频开发演示工程，包含 **FFmpeg 常用示例** 与 **系统库同任务对比** 两部分。
+iOS / macOS 音视频开发演示工程，包含 **FFmpeg 常用示例**、**系统库同任务对比** 与 **VideoToolbox / AudioToolbox 底层框架示例** 三部分。
 
 ## 功能
 
 - **FFmpeg 示例**：16 个常用示例，覆盖信息探测、转码压缩、裁剪拼接、滤镜画面、音频处理与 HLS 封装。每个示例显示等价 CLI 命令，可一键运行、查看进度与日志、分享输出文件。
 - **系统库对比**：6 个 AVFoundation 示例，与 FFmpeg 侧同任务配对。可「仅运行系统库」或「一键对比」，显示两边耗时与产物大小。
-- 两个 Tab 均自动用 AVFoundation 生成 3 秒带音轨的测试素材，打开即可运行，也可导入本地视频。
+- **底层框架**：4 个 VideoToolbox / AudioToolbox 示例，直接调用系统底层 C API——能力查询、H.264 硬编（VTCompressionSession）、PCM 采样率/格式转换与 AAC 编码（AudioConverter）。
+- 各 Tab 均自动用 AVFoundation 生成 3 秒带音轨的测试素材，打开即可运行。
 
 ## 快速开始
 
 1. 用 Xcode 26.2 打开 `BearDemo.xcodeproj`。
 2. 选择 `BearDemo` scheme，在 iOS 模拟器、iOS 真机或 macOS 上运行。
-3. 进入「FFmpeg 示例」或「系统库对比」Tab，等待测试素材生成，点击示例的「运行」或「一键对比」。
+3. 进入任意 Tab，等待测试素材生成，点击示例的「运行」或「一键对比」。
 
-输出保存在 App 的 `Documents/FFmpegOutputs/`，其中系统库输出在 `System/` 子目录、FFmpeg 输出在 `FFmpeg/` 子目录。
+输出保存在 App 的 `Documents/FFmpegOutputs/`，其中系统库输出在 `System/` 子目录、底层框架输出在 `Toolbox/` 子目录、FFmpeg 输出在 `FFmpeg/` 子目录。
 
 ## 工程结构
 

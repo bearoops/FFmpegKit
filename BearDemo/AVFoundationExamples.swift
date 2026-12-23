@@ -3,6 +3,8 @@ import CoreMedia
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
+import VideoToolbox
+import AudioToolbox
 
 /// 系统库示例定义：每个示例对应一个 FFmpeg 示例，用于同任务对比。
 public struct SystemExample: Identifiable, Sendable {
