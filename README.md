@@ -9,6 +9,8 @@ iOS / macOS 音视频开发演示工程，包含 **FFmpeg 常用示例**、**系
 - **底层框架**：4 个 VideoToolbox / AudioToolbox 示例，直接调用系统底层 C API——能力查询、H.264 硬编（VTCompressionSession）、PCM 采样率/格式转换与 AAC 编码（AudioConverter）。
 - 各 Tab 均自动用 AVFoundation 生成 3 秒带音轨的测试素材，打开即可运行。
 
+技术文档：[FFmpegKit/README.md](FFmpegKit/README.md)、[docs/AVFOUNDATION.md](docs/AVFOUNDATION.md)、[docs/TOOLBOX.md](docs/TOOLBOX.md)、[docs/FFMPEG-PRIMER.md](docs/FFMPEG-PRIMER.md)。
+
 ## 快速开始
 
 1. 用 Xcode 26.2 打开 `BearDemo.xcodeproj`。
